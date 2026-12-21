@@ -42,7 +42,11 @@ for c0 in range(0, W, 256):
 curves *= H / h0
 
 # Terracotta ramp, colour chosen per band to match the original's luminance
-anchors = ["F7E6D7", "EFCDB4", "E3AA88", "D2875F", "B9643F", "954630", "6C3122", "45201A"]
+PALETTES = {
+    "terracotta": ["F7E6D7", "EFCDB4", "E3AA88", "D2875F", "B9643F", "954630", "6C3122", "45201A"],
+    "ocean": ["EAF6F9", "C9E8F0", "98D2E4", "5FB4D4", "3290BE", "1D6EA0", "124F7E", "0B355A", "061F38"],
+}
+anchors = PALETTES[sys.argv[3] if len(sys.argv) > 3 else "terracotta"]
 A = np.array([[int(c[i:i + 2], 16) for i in (0, 2, 4)] for c in anchors], float)
 t = np.linspace(0, len(A) - 1, 4000)
 ramp = np.stack([np.interp(t, np.arange(len(A)), A[:, j]) for j in range(3)], 1)
